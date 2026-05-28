@@ -22,7 +22,7 @@
 	
 	const variants = {
 		primary: "bg-sky-600 hover:bg-sky-500 text-white focus:ring-sky-500",
-		secondary: "bg-slate-800 hover:bg-slate-700 text-slate-200 focus:ring-slate-700",
+		secondary: "bg-zinc-800 hover:bg-zinc-700 text-zinc-200 focus:ring-zinc-700",
 		danger: "bg-red-600 hover:bg-red-500 text-white focus:ring-red-500"
 	};
 </script>

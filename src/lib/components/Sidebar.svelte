@@ -16,6 +16,7 @@
 				{ name: 'Favoritos', href: '/archive/favorites', icon: '⭐' },
 				{ name: 'Tags', href: '/archive/tags', icon: '🏷️' },
 				{ name: 'Colecciones', href: '/archive/collections', icon: '📚' },
+				{ name: 'Cargar nuevo', href: '/archive/new', icon: '➕', highlight: true },
 			]
 		},
 		{
@@ -27,6 +28,7 @@
 				{ name: 'Favoritos', href: '/tools/favorites', icon: '⭐' },
 				{ name: 'Tags', href: '/tools/tags', icon: '🏷️' },
 				{ name: 'Colecciones', href: '/tools/collections', icon: '📚' },
+				{ name: 'Cargar nuevo', href: '/tools/new', icon: '➕', highlight: true },
 			]
 		}
 	];
@@ -115,10 +117,13 @@
 		</div>
 
 		<nav class="mt-4 px-2 space-y-1">
-			{#each activeGroup.items as item}
+			{#each activeGroup.items as item, i}
+				{#if (item as any).highlight}
+					<div class="pt-2 mt-1 border-t border-zinc-800/50"></div>
+				{/if}
 				<a 
 					href={item.href}
-					class="flex items-center gap-4 px-3 py-3 rounded-xl transition-all duration-200 hover:bg-zinc-800 hover:text-white group {$page.url.pathname === item.href ? 'bg-zinc-800 text-white' : ''}"
+					class="flex items-center gap-4 px-3 py-3 rounded-xl transition-all duration-200 hover:bg-zinc-800 hover:text-white group {$page.url.pathname === item.href ? 'bg-zinc-800 text-white' : ''} {(item as any).highlight ? 'text-sky-400 hover:text-sky-300' : ''}"
 				>
 					<span class="text-xl min-w-[24px] text-center group-hover:scale-110 transition-transform">
 						{item.icon}
