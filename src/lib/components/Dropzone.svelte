@@ -87,12 +87,12 @@
 </script>
 
 <div class="space-y-3">
-	<div class="text-sm font-medium text-zinc-300">Archivos</div>
+	<div class="text-sm font-medium text-app-text">Archivos</div>
 
 	<button
 		type="button"
 		onclick={selectFiles}
-		class="w-full flex flex-col items-center justify-center gap-2 p-8 rounded-lg border-2 border-dashed border-neutral-700 hover:border-amber-500/50 hover:bg-neutral-900/40 cursor-pointer transition-all duration-200 text-neutral-500 hover:text-neutral-300"
+		class="w-full flex flex-col items-center justify-center gap-2 p-8 rounded-lg border-2 border-dashed border-app-border hover:border-app-accent/50 hover:bg-app-surface/40 cursor-pointer transition-all duration-200 text-app-text-dim hover:text-app-text"
 	>
 		<span class="text-3xl">
 			<svelte:component this={iconMap.paperclip} class="size-9" />
@@ -103,7 +103,7 @@
 	{#if files.length > 0}
 		<div class="space-y-2">
 			{#each files as file, i}
-				<div class="rounded-lg bg-neutral-900/50 border {file.duplicate ? 'border-amber-500/30' : 'border-neutral-800/50'} overflow-hidden">
+				<div class="rounded-lg bg-app-surface/50 border {file.duplicate ? 'border-amber-500/30' : 'border-app-border/50'} overflow-hidden">
 					<div class="flex items-center gap-3 p-3">
 						<span class="text-lg shrink-0">
 							{#if file.duplicate}
@@ -115,8 +115,8 @@
 							{/if}
 						</span>
 						<div class="flex-1 min-w-0">
-							<div class="text-sm text-neutral-300 truncate">{file.original_name}</div>
-							<div class="text-xs text-neutral-500">
+							<div class="text-sm text-app-text truncate">{file.original_name}</div>
+							<div class="text-xs text-app-text-dim">
 								{#if file.uploading}
 									Calculando...
 								{:else}
@@ -128,7 +128,7 @@
 						<button
 							type="button"
 							onclick={() => removeFile(i)}
-							class="p-1 rounded-md text-neutral-500 hover:text-red-400 hover:bg-red-400/10 cursor-pointer transition-colors"
+							class="p-1 rounded-md text-app-text-dim hover:text-red-400 hover:bg-red-400/10 cursor-pointer transition-colors"
 						>
 							<svelte:component this={iconMap.x} class="size-4" />
 						</button>
@@ -147,7 +147,7 @@
 									</span>
 								{/each}
 							</div>
-							<div class="text-[10px] text-neutral-600 mt-1">
+							<div class="text-[10px] text-app-text-dim mt-1">
 								Se vinculará al mismo blob. No se duplicará en disco.
 							</div>
 						</div>

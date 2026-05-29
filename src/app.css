@@ -1,1 +1,32 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-app-bg: #ffffff;
+  --color-app-surface: #f8f8f8;
+  --color-app-hover: #f1f1f1;
+  --color-app-text: #343434;
+  --color-app-text-muted: #838383;
+  --color-app-text-dim: #999999;
+  --color-app-border: #e5e5e5;
+  --color-app-border-strong: #cccccc;
+  --color-app-accent: hsl(33, 80%, 46%);
+  --color-app-accent-hover: hsl(33, 80%, 40%);
+  --color-app-accent-text: #ffffff;
+  --color-app-accent-subtle: hsl(33, 69%, 56%);
+}
+
+.dark {
+  --color-app-bg: hsl(0 0% 10%);
+  --color-app-surface: #222224;
+  --color-app-hover: #26292b;
+  --color-app-text: hsl(0 0% 80%);
+  --color-app-text-muted: #999999;
+  --color-app-text-dim: #666666;
+  --color-app-border: #333333;
+  --color-app-border-strong: #444444;
+  --color-app-accent: hsl(39, 74%, 59%);
+  --color-app-accent-hover: hsl(39, 74%, 55%);
+  --color-app-accent-text: #171717;
+  --color-app-accent-subtle: hsl(39, 74%, 64%);
+}

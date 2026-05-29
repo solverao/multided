@@ -1,15 +1,20 @@
 <script lang="ts">
   import "../app.css";
   import Sidebar from "$lib/components/Sidebar.svelte";
+  import { theme } from "$lib/stores/theme.svelte";
 
   let { children } = $props();
+
+  $effect(() => {
+    theme.init();
+  });
 </script>
 
-<div class="flex h-screen w-screen overflow-hidden bg-neutral-950 text-neutral-200">
+<div class="flex h-screen w-screen overflow-hidden bg-app-bg text-app-text">
   <Sidebar />
 
-  <main class="flex-1 h-screen overflow-y-auto bg-neutral-950 relative">
-    <div class="p-4 w-full">
+  <main class="flex-1 h-screen overflow-y-auto bg-app-bg relative">
+    <div class="px-6 py-0 w-full">
       {@render children()}
     </div>
   </main>

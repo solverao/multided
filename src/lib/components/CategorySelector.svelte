@@ -61,12 +61,12 @@
 </script>
 
 <div class="space-y-3">
-	<div class="text-sm font-medium text-neutral-300">Categoría</div>
+	<div class="text-sm font-medium text-app-text">Categoría</div>
 
 	{#if loading}
 		<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
 			{#each Array(6) as _}
-				<div class="h-24 rounded-lg bg-neutral-900/50 animate-pulse"></div>
+				<div class="h-24 rounded-lg bg-app-surface/50 animate-pulse"></div>
 			{/each}
 		</div>
 	{:else}
@@ -77,20 +77,20 @@
 					type="button"
 					class="text-left p-4 rounded-lg border transition-all duration-200 cursor-pointer
 						{expandedId === parent.id
-							? 'border-amber-500/60 bg-amber-500/10 ring-1 ring-amber-500/30'
-							: 'border-neutral-800 bg-neutral-900/40 hover:border-neutral-700 hover:bg-neutral-800'}"
+							? 'border-app-accent/60 bg-app-accent/10 ring-1 ring-app-accent/30'
+							: 'border-app-border bg-app-surface/40 hover:border-app-border-strong hover:bg-app-hover'}"
 				>
 					<div class="flex items-center gap-2 mb-1">
 						<span class="text-lg">{parent.icon ?? '📁'}</span>
-						<span class="font-medium text-sm text-neutral-200">{parent.name}</span>
+						<span class="font-medium text-sm text-app-text">{parent.name}</span>
 						{#if expandedId === parent.id}
 							<span class="ml-auto">
-								<svelte:component this={iconMap.x} class="size-4 text-amber-400" />
+								<svelte:component this={iconMap.x} class="size-4 text-app-accent" />
 							</span>
 						{/if}
 					</div>
 					{#if parent.description}
-						<p class="text-xs text-neutral-500 line-clamp-2">{parent.description}</p>
+						<p class="text-xs text-app-text-dim line-clamp-2">{parent.description}</p>
 					{/if}
 				</button>
 			{/each}
@@ -106,8 +106,8 @@
 							type="button"
 							class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 cursor-pointer
 								{selectedCategoryId === child.id
-									? 'bg-amber-500 text-neutral-950 ring-1 ring-amber-400'
-									: 'bg-neutral-900/60 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200'}"
+									? 'bg-app-accent text-app-accent-text ring-1 ring-app-accent'
+									: 'bg-app-surface/60 text-app-text-muted hover:bg-app-hover hover:text-app-text'}"
 						>
 							{child.name}
 						</button>
