@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { invoke } from "@tauri-apps/api/core";
+	import { iconMap } from "$lib/icons";
 
 	interface CategoryTree {
 		id: number;
@@ -60,12 +61,12 @@
 </script>
 
 <div class="space-y-3">
-	<div class="text-sm font-medium text-zinc-300">Categoría</div>
+	<div class="text-sm font-medium text-neutral-300">Categoría</div>
 
 	{#if loading}
 		<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
 			{#each Array(6) as _}
-				<div class="h-24 rounded-xl bg-zinc-800/50 animate-pulse"></div>
+				<div class="h-24 rounded-lg bg-neutral-900/50 animate-pulse"></div>
 			{/each}
 		</div>
 	{:else}
@@ -74,20 +75,22 @@
 				<button
 					onclick={() => selectParent(parent)}
 					type="button"
-					class="text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer
+					class="text-left p-4 rounded-lg border transition-all duration-200 cursor-pointer
 						{expandedId === parent.id
-							? 'border-sky-500/60 bg-sky-500/10 ring-1 ring-sky-500/30'
-							: 'border-zinc-700 bg-zinc-800/40 hover:border-zinc-600 hover:bg-zinc-800'}"
+							? 'border-amber-500/60 bg-amber-500/10 ring-1 ring-amber-500/30'
+							: 'border-neutral-800 bg-neutral-900/40 hover:border-neutral-700 hover:bg-neutral-800'}"
 				>
 					<div class="flex items-center gap-2 mb-1">
 						<span class="text-lg">{parent.icon ?? '📁'}</span>
-						<span class="font-medium text-sm text-zinc-200">{parent.name}</span>
+						<span class="font-medium text-sm text-neutral-200">{parent.name}</span>
 						{#if expandedId === parent.id}
-							<span class="ml-auto text-xs text-sky-400">✕</span>
+							<span class="ml-auto">
+								<svelte:component this={iconMap.x} class="size-4 text-amber-400" />
+							</span>
 						{/if}
 					</div>
 					{#if parent.description}
-						<p class="text-xs text-zinc-500 line-clamp-2">{parent.description}</p>
+						<p class="text-xs text-neutral-500 line-clamp-2">{parent.description}</p>
 					{/if}
 				</button>
 			{/each}
@@ -103,8 +106,8 @@
 							type="button"
 							class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 cursor-pointer
 								{selectedCategoryId === child.id
-									? 'bg-sky-600 text-white ring-1 ring-sky-400'
-									: 'bg-zinc-800/60 text-zinc-400 hover:bg-zinc-700 hover:text-zinc-200'}"
+									? 'bg-amber-500 text-neutral-950 ring-1 ring-amber-400'
+									: 'bg-neutral-900/60 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200'}"
 						>
 							{child.name}
 						</button>

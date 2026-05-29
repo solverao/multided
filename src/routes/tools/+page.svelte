@@ -2,6 +2,7 @@
 	import { invoke } from "@tauri-apps/api/core";
 	import { goto } from "$app/navigation";
 	import ArchiveCard, { type Archive } from "$lib/components/ArchiveCard.svelte";
+	import { iconMap } from "$lib/icons";
 
 	interface PaginatedResult {
 		items: Archive[];
@@ -68,12 +69,13 @@
 
 <div class="space-y-6">
 	<div class="flex items-center justify-between">
-		<h1 class="text-3xl font-bold text-zinc-100 font-mono">Listado</h1>
+		<h1 class="text-3xl font-bold text-neutral-200">Listado</h1>
 		<button
 			onclick={() => goto("/tools/new")}
-			class="px-4 py-2 rounded-lg text-sm font-medium bg-sky-600 hover:bg-sky-500 text-white cursor-pointer transition-colors"
+			class="px-4 py-2 rounded-lg text-sm font-medium bg-amber-500 hover:bg-amber-400 text-neutral-950 cursor-pointer transition-colors inline-flex items-center gap-1.5"
 		>
-			➕ Cargar nuevo
+			<svelte:component this={iconMap.plus} class="size-4" />
+			Cargar nuevo
 		</button>
 	</div>
 
@@ -83,8 +85,8 @@
 				onclick={() => setFilter(opt.value)}
 				class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer
 					{statusFilter === opt.value
-						? 'bg-sky-600 text-white'
-						: 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700 hover:text-zinc-200'}"
+						? 'bg-amber-500 text-neutral-950'
+						: 'bg-neutral-900 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200'}"
 			>
 				{opt.label}
 			</button>
@@ -95,25 +97,27 @@
 		<button
 			type="button"
 			onclick={() => includeChildren = !includeChildren}
-			class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer {includeChildren ? 'bg-sky-600' : 'bg-zinc-700'}"
+			class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer {includeChildren ? 'bg-amber-500' : 'bg-neutral-700'}"
 			role="switch"
 			aria-checked={includeChildren}
 			aria-label="Mostrar contenido"
 		>
 			<span class="inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform {includeChildren ? 'translate-x-4.5' : 'translate-x-0.5'}"></span>
 		</button>
-		<span class="text-xs text-zinc-400">Mostrar contenido</span>
+		<span class="text-xs text-neutral-400">Mostrar contenido</span>
 	</div>
 
 	{#if loading}
 		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
 			{#each Array(8) as _}
-				<div class="h-44 rounded-xl bg-zinc-800/30 animate-pulse"></div>
+				<div class="h-44 rounded-lg bg-neutral-900/30 animate-pulse"></div>
 			{/each}
 		</div>
 	{:else if items.length === 0}
-		<div class="flex flex-col items-center justify-center py-24 text-zinc-500">
-			<span class="text-5xl mb-4">🛠️</span>
+		<div class="flex flex-col items-center justify-center py-24 text-neutral-500">
+			<span class="mb-4">
+				<svelte:component this={iconMap.wrench} class="size-12 text-neutral-600" />
+			</span>
 			<p class="text-lg mb-2">No hay herramientas</p>
 			<p class="text-sm mb-6">
 				{#if statusFilter}
@@ -124,9 +128,10 @@
 			</p>
 			<button
 				onclick={() => goto("/tools/new")}
-				class="px-4 py-2 rounded-lg text-sm font-medium bg-sky-600 hover:bg-sky-500 text-white cursor-pointer transition-colors"
+				class="px-4 py-2 rounded-lg text-sm font-medium bg-amber-500 hover:bg-amber-400 text-neutral-950 cursor-pointer transition-colors inline-flex items-center gap-1.5"
 			>
-				➕ Cargar nuevo
+				<svelte:component this={iconMap.plus} class="size-4" />
+				Cargar nuevo
 			</button>
 		</div>
 	{:else}
@@ -141,25 +146,27 @@
 				<button
 					onclick={prevPage}
 					disabled={page <= 1}
-					class="px-3 py-1.5 rounded-lg text-sm bg-zinc-800 text-zinc-400 hover:bg-zinc-700 hover:text-zinc-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+					class="px-3 py-1.5 rounded-lg text-sm bg-neutral-900 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-1"
 				>
-					◀ Anterior
+					<svelte:component this={iconMap['chevron-left']} class="size-4" />
+					Anterior
 				</button>
-				<span class="text-sm text-zinc-500">
+				<span class="text-sm text-neutral-500">
 					{page} de {totalPages}
 				</span>
 				<button
 					onclick={nextPage}
 					disabled={page >= totalPages}
-					class="px-3 py-1.5 rounded-lg text-sm bg-zinc-800 text-zinc-400 hover:bg-zinc-700 hover:text-zinc-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+					class="px-3 py-1.5 rounded-lg text-sm bg-neutral-900 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-1"
 				>
-					Siguiente ▶
+					Siguiente
+					<svelte:component this={iconMap['chevron-right']} class="size-4" />
 				</button>
 			</div>
 		{/if}
 
 		{#if total > 0}
-			<p class="text-center text-xs text-zinc-600">{total} herramienta{total !== 1 ? 's' : ''}</p>
+			<p class="text-center text-xs text-neutral-600">{total} herramienta{total !== 1 ? 's' : ''}</p>
 		{/if}
 	{/if}
 </div>

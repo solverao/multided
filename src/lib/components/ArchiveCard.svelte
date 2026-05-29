@@ -42,6 +42,8 @@
 		child_count: number | null;
 	}
 
+	import { iconMap } from "$lib/icons";
+
 	interface Props {
 		archive: Archive;
 	}
@@ -49,14 +51,14 @@
 	let { archive }: Props = $props();
 
 	const typeConfig: Record<string, { bar: string; icon: string; label: string }> = {
-		modelo_3d: { bar: 'bg-amber-500', icon: '📦', label: '3D' },
-		video: { bar: 'bg-rose-500', icon: '🎬', label: 'Video' },
-		audio: { bar: 'bg-emerald-500', icon: '🎵', label: 'Audio' },
-		imagen: { bar: 'bg-sky-500', icon: '🖼️', label: 'Imagen' },
-		software: { bar: 'bg-violet-500', icon: '💻', label: 'Software' },
-		documento: { bar: 'bg-zinc-500', icon: '📄', label: 'Doc' },
+		modelo_3d: { bar: 'bg-amber-500', icon: 'box', label: '3D' },
+		video: { bar: 'bg-rose-500', icon: 'film', label: 'Video' },
+		audio: { bar: 'bg-emerald-500', icon: 'music', label: 'Audio' },
+		imagen: { bar: 'bg-sky-500', icon: 'image', label: 'Imagen' },
+		software: { bar: 'bg-violet-500', icon: 'monitor', label: 'Software' },
+		documento: { bar: 'bg-zinc-500', icon: 'file', label: 'Doc' },
 	};
-	const t = $derived(typeConfig[archive.type] ?? { bar: 'bg-zinc-500', icon: '📎', label: 'Otro' });
+	const t = $derived(typeConfig[archive.type] ?? { bar: 'bg-zinc-500', icon: 'paperclip', label: 'Otro' });
 
 	const statusBadge: Record<string, string> = {
 		draft: 'bg-amber-500/10 text-amber-400',
@@ -86,37 +88,40 @@
 	}
 </script>
 
-<div class="group relative rounded-xl {archive.parent_id ? 'bg-zinc-800/30 border-zinc-700/30' : 'bg-zinc-800/50 border-zinc-700/50'} border overflow-hidden hover:border-zinc-600 hover:bg-zinc-800/70 cursor-pointer transition-all duration-200">
-	<div class="h-1.5 {archive.parent_id ? 'bg-zinc-600' : t.bar}"></div>
+<div class="group relative rounded-lg {archive.parent_id ? 'bg-neutral-900/50 border-neutral-800/30' : 'bg-neutral-900/50 border-neutral-800/50'} border overflow-hidden hover:border-neutral-700 hover:bg-neutral-800/70 cursor-pointer transition-all duration-200">
+	<div class="h-1.5 {archive.parent_id ? 'bg-neutral-600' : t.bar}"></div>
 
 	<div class="p-4">
 		<div class="flex items-start justify-between mb-3">
-			<span class="text-3xl">{archive.parent_id ? '📄' : t.icon}</span>
+			<span class="text-3xl">
+				<svelte:component this={iconMap[archive.parent_id ? 'file' : t.icon]} class="size-7" />
+			</span>
 			<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider {sb}">
 				{sl}
 			</span>
 		</div>
 
-		<h3 class="font-medium text-sm text-zinc-200 truncate mb-1">{archive.name}</h3>
+		<h3 class="font-medium text-sm text-neutral-200 truncate mb-1">{archive.name}</h3>
 		{#if archive.category_name}
-			<p class="text-xs text-zinc-500 truncate mb-2">{archive.category_name}</p>
+			<p class="text-xs text-neutral-500 truncate mb-2">{archive.category_name}</p>
 		{/if}
 
 		{#if archive.child_count != null && archive.child_count > 0}
 			<div class="mb-2">
-				<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-sky-500/10 text-sky-400">
-					📦 {archive.child_count} archivo{archive.child_count !== 1 ? 's' : ''}
+				<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/10 text-amber-400">
+					<svelte:component this={iconMap.box} class="size-3" />
+					{archive.child_count} archivo{archive.child_count !== 1 ? 's' : ''}
 				</span>
 			</div>
 		{/if}
 
 		{#if archive.parent_id}
-			<div class="text-[10px] text-zinc-600 mb-1">
+			<div class="text-[10px] text-neutral-600 mb-1">
 				Parte de un grupo
 			</div>
 		{/if}
 
-		<div class="flex items-center gap-3 text-[11px] text-zinc-600">
+		<div class="flex items-center gap-3 text-[11px] text-neutral-600">
 			{#if archive.blob?.size}
 				<span>{formatSize(archive.blob.size)}</span>
 			{/if}

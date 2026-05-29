@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { invoke } from "@tauri-apps/api/core";
 	import { open } from "@tauri-apps/plugin-dialog";
+	import { iconMap } from "$lib/icons";
 
 	interface DuplicateArchiveRef {
 		id: number;
@@ -91,21 +92,31 @@
 	<button
 		type="button"
 		onclick={selectFiles}
-		class="w-full flex flex-col items-center justify-center gap-2 p-8 rounded-xl border-2 border-dashed border-zinc-700 hover:border-sky-500/50 hover:bg-zinc-800/40 cursor-pointer transition-all duration-200 text-zinc-500 hover:text-zinc-300"
+		class="w-full flex flex-col items-center justify-center gap-2 p-8 rounded-lg border-2 border-dashed border-neutral-700 hover:border-amber-500/50 hover:bg-neutral-900/40 cursor-pointer transition-all duration-200 text-neutral-500 hover:text-neutral-300"
 	>
-		<span class="text-3xl">📎</span>
+		<span class="text-3xl">
+			<svelte:component this={iconMap.paperclip} class="size-9" />
+		</span>
 		<span class="text-sm">Soltar archivos aquí o hacer clic</span>
 	</button>
 
 	{#if files.length > 0}
 		<div class="space-y-2">
 			{#each files as file, i}
-				<div class="rounded-lg bg-zinc-800/50 border {file.duplicate ? 'border-amber-500/30' : 'border-zinc-700/50'} overflow-hidden">
+				<div class="rounded-lg bg-neutral-900/50 border {file.duplicate ? 'border-amber-500/30' : 'border-neutral-800/50'} overflow-hidden">
 					<div class="flex items-center gap-3 p-3">
-						<span class="text-lg shrink-0">{file.duplicate ? '⚠️' : '📄'}</span>
+						<span class="text-lg shrink-0">
+							{#if file.duplicate}
+								{@const AlertIcon = iconMap['triangle-alert']}
+								<AlertIcon class="size-5" />
+							{:else}
+								{@const FileIcon = iconMap.file}
+								<FileIcon class="size-5" />
+							{/if}
+						</span>
 						<div class="flex-1 min-w-0">
-							<div class="text-sm text-zinc-300 truncate">{file.original_name}</div>
-							<div class="text-xs text-zinc-500">
+							<div class="text-sm text-neutral-300 truncate">{file.original_name}</div>
+							<div class="text-xs text-neutral-500">
 								{#if file.uploading}
 									Calculando...
 								{:else}
@@ -117,9 +128,9 @@
 						<button
 							type="button"
 							onclick={() => removeFile(i)}
-							class="p-1 rounded-md text-zinc-500 hover:text-red-400 hover:bg-red-400/10 cursor-pointer transition-colors"
+							class="p-1 rounded-md text-neutral-500 hover:text-red-400 hover:bg-red-400/10 cursor-pointer transition-colors"
 						>
-							✕
+							<svelte:component this={iconMap.x} class="size-4" />
 						</button>
 					</div>
 
@@ -136,7 +147,7 @@
 									</span>
 								{/each}
 							</div>
-							<div class="text-[10px] text-zinc-600 mt-1">
+							<div class="text-[10px] text-neutral-600 mt-1">
 								Se vinculará al mismo blob. No se duplicará en disco.
 							</div>
 						</div>

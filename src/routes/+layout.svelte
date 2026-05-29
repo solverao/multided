@@ -5,10 +5,10 @@
   let { children } = $props();
 </script>
 
-<div class="flex h-screen w-screen overflow-hidden bg-zinc-900 text-zinc-100">
+<div class="flex h-screen w-screen overflow-hidden bg-neutral-950 text-neutral-200">
   <Sidebar />
 
-  <main class="flex-1 h-screen overflow-y-auto bg-zinc-900 relative">
+  <main class="flex-1 h-screen overflow-y-auto bg-neutral-950 relative">
     <div class="p-4 w-full">
       {@render children()}
     </div>

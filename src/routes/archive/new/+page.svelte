@@ -108,29 +108,29 @@
 </script>
 
 <div class="max-w-4xl">
-	<h1 class="text-3xl font-bold text-zinc-100 font-mono mb-8">Registrar Nuevo Archivo</h1>
+	<h1 class="text-3xl font-bold text-neutral-200 mb-8">Registrar Nuevo Archivo</h1>
 
 	<form onsubmit={handleSubmit} class="space-y-6">
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 			<div>
-				<label for="name" class="block text-sm font-medium text-zinc-300 mb-1.5">Nombre</label>
+				<label for="name" class="block text-sm font-medium text-neutral-300 mb-1.5">Nombre</label>
 				<input
 					id="name"
 					type="text"
 					bind:value={name}
 					placeholder="Nombre del archivo"
-					class="w-full px-3 py-2 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500/50"
+					class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-200 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50"
 				/>
 			</div>
 
 			<div>
-				<label for="author" class="block text-sm font-medium text-zinc-300 mb-1.5">Autor (opcional)</label>
+				<label for="author" class="block text-sm font-medium text-neutral-300 mb-1.5">Autor (opcional)</label>
 				<input
 					id="author"
 					type="text"
 					bind:value={author}
 					placeholder="Nombre del autor"
-					class="w-full px-3 py-2 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500/50"
+					class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-200 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50"
 				/>
 			</div>
 		</div>
@@ -146,23 +146,23 @@
 		/>
 
 		<div>
-			<label for="description" class="block text-sm font-medium text-zinc-300 mb-1.5">Descripción</label>
+			<label for="description" class="block text-sm font-medium text-neutral-300 mb-1.5">Descripción</label>
 			<textarea
 				id="description"
 				bind:value={description}
 				rows={3}
 				placeholder="Agregar una descripción del archivo..."
-				class="w-full px-3 py-2 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500/50 resize-y"
+				class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-200 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50 resize-y"
 			></textarea>
 		</div>
 
-		<div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center border-t border-zinc-800 pt-4">
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center border-t border-neutral-800 pt-4">
 			<div>
-				<label for="status" class="block text-sm font-medium text-zinc-300 mb-1.5">Estado</label>
+				<label for="status" class="block text-sm font-medium text-neutral-300 mb-1.5">Estado</label>
 				<select
 					id="status"
 					bind:value={status}
-					class="w-full px-3 py-2 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500/50"
+					class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-200 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50"
 				>
 					<option value="draft">Borrador</option>
 					<option value="published">Publicado</option>
@@ -174,18 +174,18 @@
 				<button
 					type="button"
 					onclick={() => (isPublic = !isPublic)}
-					class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer {isPublic ? 'bg-sky-600' : 'bg-zinc-700'}"
+					class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer {isPublic ? 'bg-amber-500' : 'bg-neutral-700'}"
 					role="switch"
 					aria-checked={isPublic}
 					aria-label="Hacer público"
 				>
 					<span
-						class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform {isPublic ? 'tranzinc-x-6' : 'tranzinc-x-1'}"
+						class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform {isPublic ? 'translate-x-6' : 'translate-x-1'}"
 					></span>
 				</button>
 				<div>
-					<div class="text-sm font-medium text-zinc-300">Hacer público</div>
-					<div class="text-xs text-zinc-500">Cualquiera podrá ver este archivo</div>
+					<div class="text-sm font-medium text-neutral-300">Hacer público</div>
+					<div class="text-xs text-neutral-500">Cualquiera podrá ver este archivo</div>
 				</div>
 			</div>
 		</div>
@@ -196,12 +196,12 @@
 			</div>
 		{/if}
 
-		<div class="flex justify-end gap-3 pt-4 border-t border-zinc-800">
+		<div class="flex justify-end gap-3 pt-4 border-t border-neutral-800">
 			<button
 				type="button"
 				onclick={clearForm}
 				disabled={saving}
-				class="px-4 py-2 rounded-lg text-sm font-medium text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 cursor-pointer transition-colors disabled:opacity-50"
+				class="px-4 py-2 rounded-lg text-sm font-medium text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800 cursor-pointer transition-colors disabled:opacity-50"
 			>
 				Limpiar
 			</button>
@@ -209,7 +209,7 @@
 			<button
 				type="submit"
 				disabled={saving}
-				class="px-6 py-2 rounded-lg text-sm font-medium bg-sky-600 hover:bg-sky-500 text-white cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+				class="px-6 py-2 rounded-lg text-sm font-medium bg-amber-500 hover:bg-amber-400 text-neutral-950 cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
 			>
 				{#if saving}
 					Subiendo...
