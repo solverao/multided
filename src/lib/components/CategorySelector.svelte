@@ -81,7 +81,6 @@
 							: 'border-app-border bg-app-surface/40 hover:border-app-border-strong hover:bg-app-hover'}"
 				>
 					<div class="flex items-center gap-2 mb-1">
-						<span class="text-lg">{parent.icon ?? '📁'}</span>
 						<span class="font-medium text-sm text-app-text">{parent.name}</span>
 						{#if expandedId === parent.id}
 							<span class="ml-auto">

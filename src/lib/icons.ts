@@ -10,6 +10,9 @@ import {
 	ChevronLeft,
 	ChevronRight,
 	ChevronDown,
+	Menu,
+	PanelLeftOpen,
+	PanelLeftClose,
 	X,
 	File,
 	Box,
@@ -21,6 +24,9 @@ import {
 	TriangleAlert,
 	Inbox,
 	Archive,
+	Minus,
+	Square,
+	Copy,
 } from '@lucide/svelte';
 import type { Component } from 'svelte';
 
@@ -36,6 +42,9 @@ export const iconMap: Record<string, Component> = {
 	'chevron-left': ChevronLeft,
 	'chevron-right': ChevronRight,
 	'chevron-down': ChevronDown,
+	menu: Menu,
+	'panel-left-open': PanelLeftOpen,
+	'panel-left-close': PanelLeftClose,
 	x: X,
 	file: File,
 	box: Box,
@@ -47,6 +56,9 @@ export const iconMap: Record<string, Component> = {
 	'triangle-alert': TriangleAlert,
 	inbox: Inbox,
 	archive: Archive,
+	minus: Minus,
+	square: Square,
+	copy: Copy,
 };
 
 export type IconName = keyof typeof iconMap;
