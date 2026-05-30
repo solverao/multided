@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+html, body {
+  background: transparent;
+}
+
 @theme {
   --color-app-bg: #ffffff;
   --color-app-surface: #f8f8f8;

@@ -49,7 +49,7 @@
   });
 </script>
 
-<div class="flex h-screen w-screen bg-app-bg text-app-text">
+<div class="flex h-screen w-screen bg-app-bg text-app-text rounded-xl overflow-hidden">
   <Sidebar collapsed={isSidebarCollapsed} />
 
   <main class="flex-1 h-screen flex flex-col bg-app-bg min-w-0">
