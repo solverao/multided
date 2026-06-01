@@ -22,6 +22,11 @@
 				{ name: 'Favoritos', href: '/archive/favorites', icon: 'star', section: 'explorar' },
 				{ name: 'Tags', href: '/archive/tags', icon: 'tag', section: 'explorar' },
 				{ name: 'Colecciones', href: '/archive/collections', icon: 'library', section: 'explorar' },
+				{ name: 'Duplicados', href: '/duplicates', icon: 'git-compare', section: 'explorar' },
+				{ name: 'Escanear', href: '/scan', icon: 'search', section: 'acciones' },
+				{ name: 'Vigilar', href: '/watch', icon: 'eye', section: 'acciones' },
+				{ name: 'Thumbnails', href: '/thumbnails', icon: 'camera', section: 'acciones' },
+				{ name: 'Verificar', href: '/verify', icon: 'shield-check', section: 'acciones' },
 				{ name: 'Cargar nuevo', href: '/archive/new', icon: 'plus', section: 'acciones' },
 			]
 		},

@@ -18,15 +18,28 @@
     const segments = pathname.split('/').filter(Boolean);
     if (segments.length === 0) return 'Inicio';
     const group = segments[0] === 'archive' ? 'Archivos' : segments[0] === 'tools' ? 'Tools' : null;
+    if (group === null) {
+      const map: Record<string, string> = {
+        'scan': 'Escanear',
+        'settings': 'Ajustes',
+        'thumbnails': 'Thumbnails',
+        'duplicates': 'Duplicados',
+        'verify': 'Verificar',
+        'watch': 'Vigilar',
+      };
+      return map[segments[0]] ?? segments[0].charAt(0).toUpperCase() + segments[0].slice(1);
+    }
     const sub = segments[1];
     const map: Record<string, string> = {
       'favorites': 'Favoritos',
       'tags': 'Tags',
       'collections': 'Colecciones',
       'new': 'Cargar nuevo',
+      'scan': 'Escanear',
     };
-    const subLabel = sub ? map[sub] ?? sub.charAt(0).toUpperCase() + sub.slice(1) : 'Listado';
-    return group ? `${group} · ${subLabel}` : subLabel;
+    const subLabel = sub ? map[sub] ?? sub.charAt(0).toUpperCase() + sub.slice(1)
+      : segments.length > 1 ? 'Detalle' : 'Listado';
+    return `${group} · ${subLabel}`;
   }
 
   function minimize() {

@@ -264,3 +264,223 @@ pub fn create_archive(db: State<Database>, input: CreateArchiveInput) -> Result<
 
     get_archive(db, id)
 }
+
+#[derive(Debug, serde::Serialize, Clone)]
+pub struct ArchiveDetail {
+    pub id: i64,
+    pub user_id: i64,
+    pub user_name: Option<String>,
+    pub category_id: Option<i64>,
+    pub category_name: Option<String>,
+    pub parent_id: Option<i64>,
+    pub archive_blob_id: Option<i64>,
+    pub blob: Option<ArchiveBlob>,
+    pub r#type: String,
+    pub slug: String,
+    pub name: String,
+    pub description: Option<String>,
+    pub meta_data: Option<String>,
+    pub author: Option<String>,
+    pub content_created_at: Option<String>,
+    pub version: String,
+    pub is_public: bool,
+    pub is_featured: bool,
+    pub status: String,
+    pub views_count: i64,
+    pub downloads_count: i64,
+    pub likes_count: i64,
+    pub published_at: Option<String>,
+    pub archived_at: Option<String>,
+    pub created_at: String,
+    pub updated_at: String,
+    pub child_count: Option<i64>,
+    pub image_meta: Option<serde_json::Value>,
+    pub audio_meta: Option<serde_json::Value>,
+    pub video_meta: Option<serde_json::Value>,
+    pub model_3d_meta: Option<serde_json::Value>,
+}
+
+#[tauri::command]
+pub fn get_archive_detail(db: State<Database>, id: i64) -> Result<ArchiveDetail, String> {
+    let conn = db.0.lock().map_err(|e| format!("Lock error: {e}"))?;
+
+    let mut archive: ArchiveDetail = {
+        let mut stmt = conn
+            .prepare(
+                "SELECT a.id, a.user_id, u.name, a.category_id, c.name,
+                        a.parent_id, a.archive_blob_id,
+                        a.type, a.slug, a.name, a.description, a.meta_data, a.author,
+                        a.content_created_at, a.version, a.is_public, a.is_featured,
+                        a.status, a.views_count, a.downloads_count, a.likes_count,
+                        a.published_at, a.archived_at, a.created_at, a.updated_at,
+                        (SELECT COUNT(*) FROM archives child WHERE child.parent_id = a.id AND child.deleted_at IS NULL) AS child_count
+                 FROM archives a
+                 LEFT JOIN users u ON a.user_id = u.id
+                 LEFT JOIN categories c ON a.category_id = c.id
+                 WHERE a.id = ?1 AND a.deleted_at IS NULL",
+            )
+            .map_err(|e| format!("Query: {e}"))?;
+
+        stmt.query_row(params![id], |row| {
+            Ok(ArchiveDetail {
+                id: row.get(0)?,
+                user_id: row.get(1)?,
+                user_name: row.get(2)?,
+                category_id: row.get(3)?,
+                category_name: row.get(4)?,
+                parent_id: row.get(5)?,
+                archive_blob_id: row.get(6)?,
+                blob: None,
+                r#type: row.get(7)?,
+                slug: row.get(8)?,
+                name: row.get(9)?,
+                description: row.get(10)?,
+                meta_data: row.get(11)?,
+                author: row.get(12)?,
+                content_created_at: row.get(13)?,
+                version: row.get(14)?,
+                is_public: row.get::<_, i64>(15)? != 0,
+                is_featured: row.get::<_, i64>(16)? != 0,
+                status: row.get(17)?,
+                views_count: row.get(18)?,
+                downloads_count: row.get(19)?,
+                likes_count: row.get(20)?,
+                published_at: row.get(21)?,
+                archived_at: row.get(22)?,
+                created_at: row.get(23)?,
+                updated_at: row.get(24)?,
+                child_count: row.get(25)?,
+                image_meta: None,
+                audio_meta: None,
+                video_meta: None,
+                model_3d_meta: None,
+            })
+        })
+        .map_err(|e| format!("Archive not found: {e}"))?
+    };
+
+    if let Some(blob_id) = archive.archive_blob_id {
+        archive.blob = conn
+            .query_row(
+                "SELECT id, checksum, partial_checksum, size, disk, path, mime_type, extension, original_name, width, height, duration
+                 FROM archive_blobs WHERE id = ?1 AND deleted_at IS NULL",
+                params![blob_id],
+                |row| {
+                    Ok(ArchiveBlob {
+                        id: row.get(0)?,
+                        checksum: row.get(1)?,
+                        partial_checksum: row.get(2)?,
+                        size: row.get(3)?,
+                        disk: row.get(4)?,
+                        path: row.get(5)?,
+                        mime_type: row.get(6)?,
+                        extension: row.get(7)?,
+                        original_name: row.get(8)?,
+                        width: row.get(9)?,
+                        height: row.get(10)?,
+                        duration: row.get(11)?,
+                    })
+                },
+            )
+            .ok();
+
+        if let Ok(row) = conn.query_row(
+            "SELECT width, height, phash, exif_make, exif_model, exif_iso, exif_aperture, exif_shutter, exif_focal, color_space
+             FROM meta_image WHERE blob_id = ?1",
+            params![blob_id],
+            |row| {
+                Ok(serde_json::json!({
+                    "width": row.get::<_, Option<i64>>(0)?,
+                    "height": row.get::<_, Option<i64>>(1)?,
+                    "phash": row.get::<_, Option<String>>(2)?,
+                    "exif_make": row.get::<_, Option<String>>(3)?,
+                    "exif_model": row.get::<_, Option<String>>(4)?,
+                    "exif_iso": row.get::<_, Option<i32>>(5)?,
+                    "exif_aperture": row.get::<_, Option<f64>>(6)?,
+                    "exif_shutter": row.get::<_, Option<String>>(7)?,
+                    "exif_focal": row.get::<_, Option<f64>>(8)?,
+                    "color_space": row.get::<_, Option<String>>(9)?,
+                }))
+            },
+        ) {
+            archive.image_meta = Some(row);
+        }
+
+        if let Ok(row) = conn.query_row(
+            "SELECT title, artist, album, duration_secs, bitrate_kbps, sample_rate, channels, codec
+             FROM meta_audio WHERE blob_id = ?1",
+            params![blob_id],
+            |row| {
+                Ok(serde_json::json!({
+                    "title": row.get::<_, Option<String>>(0)?,
+                    "artist": row.get::<_, Option<String>>(1)?,
+                    "album": row.get::<_, Option<String>>(2)?,
+                    "duration_secs": row.get::<_, Option<f64>>(3)?,
+                    "bitrate_kbps": row.get::<_, Option<i32>>(4)?,
+                    "sample_rate": row.get::<_, Option<i32>>(5)?,
+                    "channels": row.get::<_, Option<i32>>(6)?,
+                    "codec": row.get::<_, Option<String>>(7)?,
+                }))
+            },
+        ) {
+            archive.audio_meta = Some(row);
+        }
+
+        if let Ok(row) = conn.query_row(
+            "SELECT duration_secs, width, height, codec_video, codec_audio, fps
+             FROM meta_video WHERE blob_id = ?1",
+            params![blob_id],
+            |row| {
+                Ok(serde_json::json!({
+                    "duration_secs": row.get::<_, Option<f64>>(0)?,
+                    "width": row.get::<_, Option<i32>>(1)?,
+                    "height": row.get::<_, Option<i32>>(2)?,
+                    "codec_video": row.get::<_, Option<String>>(3)?,
+                    "codec_audio": row.get::<_, Option<String>>(4)?,
+                    "fps": row.get::<_, Option<f64>>(5)?,
+                }))
+            },
+        ) {
+            archive.video_meta = Some(row);
+        }
+
+        if let Ok(row) = conn.query_row(
+            "SELECT triangles, vertices, volume_mm3, surface_area_mm2, width_mm, height_mm, depth_mm
+             FROM meta_3d WHERE blob_id = ?1",
+            params![blob_id],
+            |row| {
+                Ok(serde_json::json!({
+                    "triangles": row.get::<_, Option<i64>>(0)?,
+                    "vertices": row.get::<_, Option<i64>>(1)?,
+                    "volume_mm3": row.get::<_, Option<f64>>(2)?,
+                    "surface_area_mm2": row.get::<_, Option<f64>>(3)?,
+                    "width_mm": row.get::<_, Option<f64>>(4)?,
+                    "height_mm": row.get::<_, Option<f64>>(5)?,
+                    "depth_mm": row.get::<_, Option<f64>>(6)?,
+                }))
+            },
+        ) {
+            archive.model_3d_meta = Some(row);
+        }
+    }
+
+    Ok(archive)
+}
+
+#[tauri::command]
+pub fn delete_archive(db: State<Database>, id: i64) -> Result<(), String> {
+    let conn = db.0.lock().map_err(|e| format!("Lock error: {e}"))?;
+
+    let affected = conn
+        .execute(
+            "UPDATE archives SET deleted_at = datetime('now') WHERE id = ?1 AND deleted_at IS NULL",
+            params![id],
+        )
+        .map_err(|e| format!("Delete error: {e}"))?;
+
+    if affected == 0 {
+        return Err("Archivo no encontrado".to_string());
+    }
+
+    Ok(())
+}

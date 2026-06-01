@@ -27,6 +27,12 @@ import {
 	Minus,
 	Square,
 	Copy,
+	Search,
+	Check,
+	GitCompare,
+	Camera,
+	Eye,
+	ShieldCheck,
 } from '@lucide/svelte';
 import type { Component } from 'svelte';
 
@@ -59,6 +65,12 @@ export const iconMap: Record<string, Component> = {
 	minus: Minus,
 	square: Square,
 	copy: Copy,
+	search: Search,
+	check: Check,
+	'git-compare': GitCompare,
+	camera: Camera,
+	eye: Eye,
+	'shield-check': ShieldCheck,
 };
 
 export type IconName = keyof typeof iconMap;

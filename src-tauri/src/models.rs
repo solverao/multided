@@ -160,3 +160,67 @@ pub struct Collection {
     pub created_at: String,
     pub updated_at: String,
 }
+
+#[derive(Debug, Serialize, Clone)]
+pub struct ScanStats {
+    pub files_found: u64,
+    pub files_processed: u64,
+    pub files_indexed: u64,
+    pub files_skipped: u64,
+    pub files_duplicate: u64,
+    pub bytes_processed: u64,
+    pub images: u64,
+    pub videos: u64,
+    pub audios: u64,
+    pub models_3d: u64,
+    pub archives: u64,
+    pub others: u64,
+}
+
+#[derive(Debug, Serialize, Clone)]
+pub struct ScanProgress {
+    pub files_found: u64,
+    pub files_processed: u64,
+    pub bytes_processed: u64,
+    pub current_file: String,
+    pub phase: String,
+}
+
+#[derive(Debug, Serialize, Clone)]
+pub struct ScanResult {
+    pub stats: ScanStats,
+    pub path: String,
+    pub duration_secs: f64,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScanOptions {
+    pub path: String,
+    #[serde(default)]
+    pub recursive: bool,
+    #[serde(default = "default_true")]
+    pub no_archives: bool,
+    pub category_id: Option<i64>,
+}
+
+fn default_true() -> bool {
+    false
+}
+
+#[derive(Debug, Serialize, Clone)]
+pub struct VerifyFileStatus {
+    pub archive_id: i64,
+    pub archive_name: String,
+    pub blob_id: i64,
+    pub status: String,
+}
+
+#[derive(Debug, Serialize, Clone)]
+pub struct VerifyResult {
+    pub total: u64,
+    pub ok: u64,
+    pub missing: u64,
+    pub modified: u64,
+    pub files: Vec<VerifyFileStatus>,
+}

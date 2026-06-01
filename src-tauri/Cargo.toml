@@ -26,4 +26,13 @@ serde_json = "1"
 rusqlite = { version = "0.31", features = ["bundled"] }
 sha2 = "0.10"
 mime_guess = "2"
+walkdir = "2"
+rayon = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+lofty = "0.22"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+sevenz-rust = "0.6"
+kamadak-exif = "0.6"
+notify = { version = "7", default-features = false, features = ["macos_kqueue"] }
+tokio = { version = "1", features = ["sync", "time", "macros"] }
 

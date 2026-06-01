@@ -19,13 +19,33 @@ impl Database {
         conn.execute_batch("PRAGMA foreign_keys=ON;")
             .map_err(|e| format!("Failed to enable foreign keys: {e}"))?;
 
-        conn.execute_batch(SCHEMA)
-            .map_err(|e| format!("Failed to run schema: {e}"))?;
+    conn.execute_batch(SCHEMA)
+        .map_err(|e| format!("Failed to run schema: {e}"))?;
 
-        seed(&conn)?;
+    migrate(&conn)?;
+
+    seed(&conn)?;
 
         Ok(Database(Mutex::new(conn)))
     }
+}
+
+fn migrate(conn: &Connection) -> Result<(), String> {
+    let has_mtime: bool = conn
+        .prepare("SELECT mtime FROM archive_blobs LIMIT 0")
+        .is_ok();
+
+    if !has_mtime {
+        conn.execute_batch(
+            "ALTER TABLE archive_blobs ADD COLUMN mtime INTEGER;",
+        )
+        .map_err(|e| format!("Migration mtime error: {e}"))?;
+    }
+
+    conn.execute_batch(MIGRATIONS)
+        .map_err(|e| format!("Migration error: {e}"))?;
+
+    Ok(())
 }
 
 fn seed(conn: &Connection) -> Result<(), String> {
@@ -231,4 +251,72 @@ CREATE TABLE IF NOT EXISTS collection_items (
     added_at      TEXT NOT NULL DEFAULT (datetime('now')),
     PRIMARY KEY (collection_id, item_id)
 );
+";
+
+const MIGRATIONS: &str = "
+CREATE TABLE IF NOT EXISTS meta_image (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    blob_id INTEGER NOT NULL REFERENCES archive_blobs(id) ON DELETE CASCADE,
+    width INTEGER,
+    height INTEGER,
+    phash TEXT,
+    exif_make TEXT,
+    exif_model TEXT,
+    exif_iso INTEGER,
+    exif_aperture REAL,
+    exif_shutter TEXT,
+    exif_focal REAL,
+    color_space TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_meta_image_blob ON meta_image(blob_id);
+CREATE INDEX IF NOT EXISTS idx_meta_image_phash ON meta_image(phash);
+
+CREATE TABLE IF NOT EXISTS meta_audio (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    blob_id INTEGER NOT NULL REFERENCES archive_blobs(id) ON DELETE CASCADE,
+    title TEXT,
+    artist TEXT,
+    album TEXT,
+    duration_secs REAL,
+    bitrate_kbps INTEGER,
+    sample_rate INTEGER,
+    channels INTEGER,
+    codec TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_meta_audio_blob ON meta_audio(blob_id);
+CREATE INDEX IF NOT EXISTS idx_meta_audio_artist_title ON meta_audio(artist, title);
+
+CREATE TABLE IF NOT EXISTS meta_video (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    blob_id INTEGER NOT NULL REFERENCES archive_blobs(id) ON DELETE CASCADE,
+    duration_secs REAL,
+    width INTEGER,
+    height INTEGER,
+    codec_video TEXT,
+    codec_audio TEXT,
+    fps REAL
+);
+CREATE INDEX IF NOT EXISTS idx_meta_video_blob ON meta_video(blob_id);
+
+CREATE TABLE IF NOT EXISTS meta_3d (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    blob_id INTEGER NOT NULL REFERENCES archive_blobs(id) ON DELETE CASCADE,
+    triangles INTEGER,
+    vertices INTEGER,
+    volume_mm3 REAL,
+    surface_area_mm2 REAL,
+    width_mm REAL,
+    height_mm REAL,
+    depth_mm REAL
+);
+CREATE INDEX IF NOT EXISTS idx_meta_3d_blob ON meta_3d(blob_id);
+
+CREATE TABLE IF NOT EXISTS indexed_paths (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    path TEXT NOT NULL UNIQUE,
+    last_scan_at TEXT NOT NULL DEFAULT (datetime('now')),
+    file_count INTEGER NOT NULL DEFAULT 0,
+    dir_count INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_indexed_paths_path ON indexed_paths(path);
 ";

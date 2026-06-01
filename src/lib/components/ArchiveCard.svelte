@@ -43,6 +43,9 @@
 	}
 
 	import { iconMap } from "$lib/icons";
+	import { invoke } from "@tauri-apps/api/core";
+	import { goto } from "$app/navigation";
+	import { onMount } from "svelte";
 
 	interface Props {
 		archive: Archive;
@@ -59,6 +62,24 @@
 		documento: { bar: 'bg-zinc-500', icon: 'file', label: 'Doc' },
 	};
 	const t = $derived(typeConfig[archive.type] ?? { bar: 'bg-zinc-500', icon: 'paperclip', label: 'Otro' });
+
+	let thumbPath = $state<string | null>(null);
+
+	async function loadThumb() {
+		if (!archive.blob?.checksum) return;
+		try {
+			const b64: string | null = await invoke("read_thumbnail_base64", {
+				checksum: archive.blob.checksum,
+			});
+			if (b64) {
+				thumbPath = b64;
+			}
+		} catch (_) {}
+	}
+
+	onMount(() => {
+		loadThumb();
+	});
 
 	const statusBadge: Record<string, string> = {
 		draft: 'bg-amber-500/10 text-amber-400',
@@ -88,8 +109,20 @@
 	}
 </script>
 
-<div class="group relative rounded-lg {archive.parent_id ? 'bg-app-surface/50 border-app-border/30' : 'bg-app-surface/50 border-app-border/50'} border overflow-hidden hover:border-app-border-strong hover:bg-app-hover/70 cursor-pointer transition-all duration-200">
+<div
+	onclick={() => goto(`/archive/${archive.id}`)}
+	onkeydown={(e) => e.key === 'Enter' && goto(`/archive/${archive.id}`)}
+	role="button"
+	tabindex="0"
+	class="group relative rounded-lg {archive.parent_id ? 'bg-app-surface/50 border-app-border/30' : 'bg-app-surface/50 border-app-border/50'} border overflow-hidden hover:border-app-border-strong hover:bg-app-hover/70 cursor-pointer transition-all duration-200"
+>
 	<div class="h-1.5 {archive.parent_id ? 'bg-app-text-dim' : t.bar}"></div>
+
+	{#if thumbPath}
+		<div class="h-24 bg-app-bg flex items-center justify-center overflow-hidden">
+			<img src={thumbPath} alt={archive.name} class="w-full h-full object-cover" loading="lazy" />
+		</div>
+	{/if}
 
 	<div class="p-4">
 		<div class="flex items-start justify-between mb-3">
